@@ -1,6 +1,6 @@
 # Use chunk-reload with Vite
 
-For a Vite 7 app with an HTML entry, let the production build add the deploy
+For a Vite 5 or newer app with an HTML entry, let the production build add the deploy
 ID and bundle the reload listener. Install the package in your app:
 
 ```sh
@@ -33,7 +33,9 @@ If two releases differ only in HTML, the fingerprint can stay the same. To
 distinguish those releases, supply a non-blank commit SHA or release ID, for
 example `chunkReloadPlugin({ deployId: "release-2026-12-22.1" })`. Set this
 value from your release process rather than leaving it fixed across deploys.
-An omitted or blank `deployId` uses the automatic fingerprint.
+An omitted or blank `deployId` uses the automatic fingerprint. On Vite 5, an
+explicit `deployId` should not contain quotes or other HTML special characters,
+because Vite 5 does not escape them.
 
 ## Migrate from manual setup
 

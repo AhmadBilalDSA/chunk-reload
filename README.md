@@ -16,7 +16,7 @@ import "chunk-reload/install"
 
 ### Vite production builds
 
-With Vite 7, the optional plugin can add the deploy ID and install the listener
+With Vite 5 or newer, the optional plugin can add the deploy ID and install the listener
 from your Vite config instead of requiring edits to the client entry or HTML:
 
 ```ts

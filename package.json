@@ -1,6 +1,6 @@
 {
   "name": "chunk-reload",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reload a browser tab once when a JavaScript chunk 404s after a deploy.",
   "type": "module",
   "license": "MIT",
@@ -59,7 +59,7 @@
     "vite": "^7.3.8"
   },
   "peerDependencies": {
-    "vite": "^7.0.0"
+    "vite": ">=5.0.0"
   },
   "peerDependenciesMeta": {
     "vite": {
