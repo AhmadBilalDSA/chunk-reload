@@ -1,6 +1,6 @@
 {
   "name": "chunk-reload",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Reload a browser tab once when a JavaScript chunk 404s after a deploy.",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,10 @@
     "dynamic-import",
     "turbopack",
     "nextjs",
-    "vite-preload-error"
+    "vite-preload-error",
+    "rspack",
+    "vue",
+    "vue-router"
   ],
   "repository": {
     "type": "git",
