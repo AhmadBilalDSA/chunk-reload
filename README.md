@@ -108,6 +108,8 @@ const uninstall = installServiceWorkerChunkReload()
 
 It safely no-ops in SSR or browsers without `navigator.serviceWorker`, ignores rejected `getRegistrations()` / `update()` calls, and preserves the one-reload `sessionStorage` guard.
 
+See the [Service Worker recovery guide](docs/sw.md) for options, `updateServiceWorkers`, and the matching Workbox / `vite-plugin-pwa` worker message listener.
+
 ### Bundler setup
 
 Import it once at the top of your client entry point:

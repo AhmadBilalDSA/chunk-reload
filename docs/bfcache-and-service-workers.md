@@ -134,3 +134,6 @@ closed. Calling `skipWaiting()` in the new worker's `install` handler and
 - Test a deploy with the Service Worker enabled: open the app, deploy a new
   build, trigger a lazy route in the old tab, and confirm the reloaded page
   loads the new chunks.
+- To have `chunk-reload` check registrations and message a waiting worker before
+  its guarded reload, use [`chunk-reload/sw`](sw.md) and add the matching
+  `SKIP_WAITING` listener to your worker.
