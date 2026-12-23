@@ -72,7 +72,7 @@ try {
 
     if (scenario.name === "no-vite") {
       // Inspect the installed tarball, not the build output in this checkout.
-      for (const file of ["dist/react.js", "dist/react.d.ts"]) {
+      for (const file of ["dist/react.js", "dist/react.d.ts", "dist/sw.js", "dist/sw.d.ts"]) {
         assert.ok(statSync(join(dir, "node_modules", "chunk-reload", file)).isFile(), file);
       }
       checkImports(dir, [
@@ -104,12 +104,19 @@ try {
           'import { installChunkReload } from "chunk-reload";',
           'import "chunk-reload/install";',
           'import { startVersionCheck } from "chunk-reload/version";',
+          'import { installServiceWorkerChunkReload, updateServiceWorkers } from "chunk-reload/sw";',
           'const off = installChunkReload();',
           'if (typeof off !== "function") throw new Error("expected noop uninstall function");',
           "off();",
           'const stopVersion = startVersionCheck({ onUpdateAvailable: () => {} });',
           'if (typeof stopVersion !== "function") throw new Error("expected noop stop function");',
           "stopVersion();",
+          'if (typeof installServiceWorkerChunkReload !== "function") throw new Error("expected installServiceWorkerChunkReload");',
+          'if (typeof updateServiceWorkers !== "function") throw new Error("expected updateServiceWorkers");',
+          "const offSw = installServiceWorkerChunkReload();",
+          'if (typeof offSw !== "function") throw new Error("expected noop service worker cleanup function");',
+          "offSw();",
+          "await updateServiceWorkers();",
         ].join("\n"),
       ],
       { cwd: dir, stdio: "inherit" },
