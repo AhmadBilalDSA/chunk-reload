@@ -195,6 +195,24 @@ While a reload is starting, the boundary renders nothing.
 
 See the [React guide](docs/react.md) for Strict Mode, lazy route recovery and deploy IDs.
 
+### SvelteKit
+
+SvelteKit's client `handleError` hook catches errors during client-side navigation. `createSvelteKitErrorHandler` from `chunk-reload/svelte` runs the same one-reload guard for matching chunk-load failures, and forwards unrelated errors (or errors seen after the one reload) to your handler. It accepts `match`, `onBeforeReload`, `deployId` and `storageKey` options, adds no runtime dependencies, and is safe to import on the server.
+
+```ts
+// src/hooks.client.ts
+import { createSvelteKitErrorHandler } from "chunk-reload/svelte"
+
+export const handleError = createSvelteKitErrorHandler({
+  onBeforeReload({ nextDeployId }) {
+    console.info("Reloading after a chunk failed", nextDeployId)
+  },
+  handleError(input) {
+    console.error(input)
+  },
+})
+```
+
 Common error messages this handles:
 - `TypeError: Failed to fetch dynamically imported module`
 - `TypeError: error loading dynamically imported module`
